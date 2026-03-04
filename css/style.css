@@ -1,0 +1,253 @@
+/* CSS Variables */
+:root {
+  --primary-color: #D89015;
+  --primary-dark: #D89015;
+  --primary-light: #818cf8;
+  --secondary-color: #401C10;
+  --text-primary: #401C10;
+  --text-secondary: #64748b;
+  --text-light: #94a3b8;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-light: #94a3b8;
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --border-color: #475569;
+  }
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* end universal css */
+
+/* start skip main */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--primary-color);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 1000;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+/* end skip main */
+
+
+/*start header */
+header{
+    position: sticky;
+    top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 0;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  
+}
+
+.main-header-div {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    
+}
+.name-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.name-hero a {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 27px;
+    color: var(--primary-dark);
+    transition: var(--transition);
+    box-shadow: 0 0 0 transparent;
+    padding: 0.2rem 0.5rem;
+
+}
+.name-hero a:hover {
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.nav{
+    display: flex;;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.nav .nav-links {
+    display: flex;
+    gap: 20px;
+
+}
+.nav .nav-links li, a {
+    text-decoration: none;
+    padding: 4px 8px;
+    list-style: none;
+    color: var(--primary-color);
+    display: inline-block;
+    transition: var(--transition);
+
+}
+
+.nav .nav-links li a:hover,
+.nav-links a:focus {
+   box-shadow: 0 2px 40px rgba(0, 0, 0, 0.2);
+   border-radius: 10px;
+
+}
+
+/* end header */
+
+/* start hero section */
+
+.hero {
+  margin-top: 5%;
+}
+
+.container-hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 2rem;
+  position: relative;
+}
+
+.left-hero {
+  flex: 1 1 400px;          /* grow, shrink, base width */
+  max-width: 600px;         /* prevent too wide */
+  margin-left: 155px;
+}
+
+.hero-name {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.hero-role {
+  font-size: 1.5rem;
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+}
+.hero-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn.primary {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+.btn.secondary {
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* right hero */
+
+
+.right-hero {
+  flex: 0 0 auto;
+  position: relative;
+  margin-left: auto;
+}
+.right-hero img {
+  width: 380px;
+  max-width: 100%;
+  height: auto;
+  margin-left: -40%;
+  border-radius: 50%;
+}
+/* end hero section */
+
+/* start projects section */
+
+.projects {
+  margin-top: 5.99rem;
+}
+
+/* .project-container {
+  
+} */
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.projects-grid {
+  display: flex;
+  margin: 1rem;
+  gap: 2rem;
+}
+/* end projects section */
